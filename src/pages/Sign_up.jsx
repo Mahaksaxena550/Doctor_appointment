@@ -24,10 +24,66 @@ const Sign_up = () => {
     if (form.name.trim() == "") {
       alert("Please enter name");
       vaild = false;
-    } else if (isNaN(form.age)) {
+    } 
+    else if (isNaN(form.age)) {
       alert("Please entre number only");
       vaild = false;
     }
+    else if(form.age.trim()=="" ){
+            alert("please enter contact")
+             vaild=false
+        }
+
+    else if(form.email.trim()==""){
+            alert("Please entre email")
+             vaild=false
+        }
+
+    else if(!(form.email.includes("@") && form.email.includes(".com"))){
+             alert("Please entre correct email")
+              vaild=false
+        }
+
+    else if(form.city.trim()==""){
+            alert("please entre city")
+             vaild=false
+        }
+
+    else if(form.contact.trim()==""){
+            alert("please entre contact")
+             vaild=false
+        }
+    else if (isNaN(form.contact)) {
+      alert("Please entre contact number only");
+      vaild = false;
+    }
+    else if(form.contact.length!=10){
+            alert("please entre contact")
+             vaild=false
+        }
+
+        
+    else if(form.pass.trim()==""){
+            alert("please entre paasword")
+             vaild=false
+        }
+    if(!(form.pass.match(/[1234567890]/) && form.pass.match(/[!@#$%^&*]/) && form.pass.match(/[a-z]/) && form.pass.match(/[A-Z]/))){
+          alert("please entre  correct password")
+             vaild=false
+      }
+
+    
+    else if(form.cpass.trim()==""){
+            alert("please entre confirm password")
+             vaild=false
+        }
+
+    if(form.pass!=form.cpass){
+         alert("please correct confirm password ")
+             vaild=false
+
+    }
+
 
     if (vaild) {
       let users = JSON.parse(localStorage.getItem("users")) || [];
